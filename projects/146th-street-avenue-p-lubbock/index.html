@@ -261,6 +261,42 @@ footer{background:#050e1c;color:rgba(255,255,255,.55);padding:48px 24px 32px;tex
 .related-list a span{display:block;font-weight:400;color:#666;font-size:13px;margin-top:3px;}
 .prose a,.faq-item p a{color:#1d4ed8;text-decoration:underline;}
 @media(max-width:480px){.hero-btns-top .btn-gold,.hero-btns-top .btn-outline{width:100%;text-align:center;}}
+
+/* PROOF BAND - documented results. Deliberately compact: the numbers are the
+   point, everything else is trimmed to the smallest thing that still reads. */
+.proofband{background:var(--gold);padding:24px 22px;}
+.proofband .inner{max-width:1160px;margin:0 auto;}
+.proofband .top{display:flex;align-items:baseline;gap:8px 18px;flex-wrap:wrap;margin-bottom:14px;}
+.proofband h2{color:var(--navy);font-size:20px;margin:0;line-height:1.2;}
+.proofband .hl{color:rgba(11,31,58,.72);font-size:14px;font-weight:600;line-height:1.4;margin:0;}
+.proofband .cols{display:grid;grid-template-columns:repeat(4,1fr);gap:0;}
+.proofband .col{padding:0 18px;border-left:1px solid rgba(11,31,58,.22);}
+.proofband .col:first-child{padding-left:0;border-left:none;}
+.proofband .where{color:rgba(11,31,58,.7);font-size:10.5px;letter-spacing:.6px;text-transform:uppercase;font-weight:700;line-height:1.4;margin-bottom:6px;min-height:30px;}
+.proofband .nums{color:var(--navy);font-size:clamp(17px,1.75vw,22px);font-weight:900;letter-spacing:-.5px;line-height:1.25;}
+.proofband .nums .ar{margin:0 5px;font-weight:700;}
+.proofband .pct{font-size:13.5px;font-weight:800;white-space:nowrap;letter-spacing:0;display:inline-block;}
+.proofband .whytxt{color:rgba(11,31,58,.78);font-size:12.5px;line-height:1.45;font-weight:600;margin-top:6px;}
+.proofband .act{margin-top:16px;border-top:1px solid rgba(11,31,58,.22);padding-top:13px;
+  display:flex;align-items:baseline;gap:4px 14px;flex-wrap:wrap;}
+.proofband .act h3{color:var(--navy);font-size:15px;margin:0;}
+.proofband .act p{color:rgba(11,31,58,.78);font-size:13.5px;line-height:1.5;margin:0;flex:1 1 220px;}
+.proofband .act a{color:var(--navy);font-weight:800;font-size:14px;text-decoration:none;border-bottom:2px solid rgba(11,31,58,.45);padding-bottom:1px;white-space:nowrap;}
+.proofband .act a:hover{border-bottom-color:var(--navy);}
+.proofband .fine{color:rgba(11,31,58,.62);font-size:11.5px;line-height:1.5;margin:11px 0 0;}
+@media(max-width:1150px){
+  .proofband .cols{grid-template-columns:1fr 1fr;gap:18px 0;}
+  .proofband .col:nth-child(odd){padding-left:0;border-left:none;}
+}
+@media(max-width:560px){
+  .proofband{padding:22px 20px;}
+  .proofband .cols{grid-template-columns:1fr;gap:0;}
+  .proofband .col{padding:13px 0;border-left:none;border-top:1px solid rgba(11,31,58,.22);}
+  .proofband .col:first-child{border-top:none;padding-top:0;}
+  .proofband .where{min-height:0;margin-bottom:4px;}
+  .proofband .nums{font-size:21px;}}
+/* FOOTER LOGO: white chip so the navy logo reads on the dark footer */
+.footer-brand-logo{background-color:#fff;border-radius:10px;padding:8px 14px;box-sizing:content-box;height:56px;}
 </style>
 <script src="/assets/form-guard.js"></script>
 </head>
@@ -314,6 +350,42 @@ footer{background:#050e1c;color:rgba(255,255,255,.55);padding:48px 24px 32px;tex
   <p class="numcall-box">Almost every condemnation case is a fight about a number, not about the law.</p>
 </div>
 
+<section class="proofband">
+  <div class="inner">
+    <div class="top">
+      <h2>Our documented results</h2>
+    </div>
+    <div class="cols">
+      <div class="col">
+        <div class="where">Utility easement &middot; Houston, TX</div>
+        <div class="nums">$16,000<span class="ar">&rarr;</span>$138,000 <span class="pct">+762%</span></div>
+        <div class="whytxt">Damages their team missed.</div>
+      </div>
+      <div class="col">
+        <div class="where">Utility easement &middot; Irving, TX</div>
+        <div class="nums">$12,000<span class="ar">&rarr;</span>$50,000 <span class="pct">+317%</span></div>
+        <div class="whytxt">Damages their team missed.</div>
+      </div>
+      <div class="col">
+        <div class="where">Highway &middot; Grand Parkway (SH 99), Chambers County, TX</div>
+        <div class="nums">$2.5M<span class="ar">&rarr;</span>$5M <span class="pct">+100%</span></div>
+        <div class="whytxt">The agency&rsquo;s appraisal left value out.</div>
+      </div>
+      <div class="col">
+        <div class="where">Highway &middot; I&#8209;35 expansion, McLennan County, TX</div>
+        <div class="nums">$20,000<span class="ar">&rarr;</span>$385,000 <span class="pct">+1,825%</span></div>
+        <div class="whytxt">Their number missed value on the take.</div>
+      </div>
+    </div>
+    <div class="act">
+      <h3>Text us the letter</h3>
+      <p>A photo of the offer is enough &mdash; a senior consultant reads it and tells you what we see.</p>
+      <a href="sms:+14694847960">Text (469) 484-7960 &rarr;</a>
+    </div>
+    <p class="fine">Four documented matters, each traced from the original offer letter to final settlement &mdash; two utility easements and two highway condemnations, labelled on each. Not an average and not a prediction; when we look at yours and think the number is close to right, we tell you so. National ROW is a right-of-way consulting firm, not a law firm, and nothing here is legal advice.</p>
+  </div>
+</section>
+
 <!-- STATUS -->
 <section id="status">
   <div class="container">
@@ -330,6 +402,7 @@ footer{background:#050e1c;color:rgba(255,255,255,.55);padding:48px 24px 32px;tex
     <p>Lubbock voters approved the street bond on November 5, 2024. In December 2024, the city engineer laid out the order of work: about a year of design for each project, then securing right of way and moving utilities, then construction. He said every project should be complete by spring 2029.</p>
     <p>For owners, that order matters. Right of way is bought <em>before</em> construction, so the stretches with construction dates in 2026 and 2028 are the ones where offers are being made now or will be soon. The 146th Street project between University and Avenue P is scheduled first; 146th Street from Slide to Quaker is set for 2028.</p>
     <p>The city has to follow the same Texas eminent domain rules as TxDOT. An offer for a corner clip or a frontage strip on a commercial or future-commercial lot needs a close look: corner lots carry access, visibility and site-plan value that a per-square-foot land number can miss.</p>
+    <p>Would you rather sell the land outright? Our affiliated company, Apex Freedom Fund, <a href="https://apexfreedomfund.com/sell-land-lubbock">buys land around Lubbock for cash</a>.</p>
   </div>
 </section>
 
