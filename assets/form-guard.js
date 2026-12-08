@@ -18,6 +18,27 @@
 
   window.NR_LEAD_ENDPOINT = '/api/lead';
 
+  // Lead tracking (Google Analytics). Every lead that is sent successfully in the
+  // background is counted ONCE as "generate_lead", with the page it came from.
+  // Normal page forms are counted on the thank-you page instead.
+  if (window.fetch) {
+    var origFetch = window.fetch;
+    window.fetch = function (input, init) {
+      var url = typeof input === 'string' ? input : (input && input.url) || '';
+      var p = origFetch.apply(this, arguments);
+      if (url.indexOf(window.NR_LEAD_ENDPOINT) !== -1) {
+        p.then(function (res) {
+          if (!res || !res.ok) return;
+          try { sessionStorage.setItem('nr_lead_ts', String(Date.now())); } catch (e) {}
+          if (typeof window.gtag === 'function') {
+            window.gtag('event', 'generate_lead', { form_page: location.pathname, method: 'background_form', transport_type: 'beacon' });
+          }
+        }).catch(function () {});
+      }
+      return p;
+    };
+  }
+
   var LOADED_AT = Date.now();
   var MIN_MS = 3000;
   var PHONE = '(469) 484-7960';

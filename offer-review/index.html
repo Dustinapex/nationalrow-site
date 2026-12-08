@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Is the Agency's Offer Fair? Free Review | National ROW</title>
-<meta name="description" content="An appraiser the agency hired priced your land. Call or text us the letter and we'll tell you what we see — free, no obligation. Right-of-way consultants, owner-side only. Not a law firm." />
+<meta name="description" content="The agency's appraiser priced your land. Send us the offer letter and a senior consultant will tell you what we see. Free, no obligation. Not a law firm." />
 <link rel="canonical" href="https://nationalrow.com/offer-review/" />
 <meta name="robots" content="noindex,follow" />
 <link rel="icon" href="/favicon.ico" sizes="any" />
@@ -802,7 +802,7 @@ footer{background:var(--navy-deep);color:rgba(255,255,255,.75);padding:34px 0 28
     document.getElementById('consentTime').value = new Date().toISOString();
     document.getElementById('consentPage').value = window.location.href;
 
-    gtag('event','generate_lead',{campaign:'offer_review_lp',answer:hid.value,sms_optin:box.checked});
+    gtag('event','lead_form_detail',{campaign:'offer_review_lp',answer:hid.value,sms_optin:box.checked});
     var payload={}; new FormData(form).forEach(function(v,k){payload[k]=v;});
     fetch(ENDPOINT,{
       method:'POST',

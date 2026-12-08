@@ -20,7 +20,7 @@
   gtag('config', 'G-MX6ZT35QT3');
 
   /* GA4 conversion */
-  gtag('event','generate_lead',{campaign:'offer_review_lp',step:'confirmed'});
+  gtag('event','lead_confirmed',{campaign:'offer_review_lp',step:'confirmed'});
 
   /* TODO: Google Ads conversion tag.
      This page existing is WHY you can count conversions at all.
@@ -222,5 +222,20 @@ footer p{max-width:none}
   </div>
 </footer>
 
+<script>
+/* Lead tracking (Google Analytics): count a lead here only when it came from a
+   normal page form. Background forms already counted it on the page it was sent from. */
+(function(){
+  try{
+    var r=document.referrer?new URL(document.referrer):null;
+    if(!r||!/(^|\.)nationalrow\.com$/.test(r.hostname)||/thank-you/.test(r.pathname))return;
+    var t=+sessionStorage.getItem('nr_lead_ts')||0;
+    if(Date.now()-t<300000)return;
+    if(sessionStorage.getItem('nr_ty_'+r.pathname))return;
+    sessionStorage.setItem('nr_ty_'+r.pathname,'1');
+    if(typeof gtag==='function')gtag('event','generate_lead',{form_page:r.pathname,method:'page_form'});
+  }catch(e){}
+})();
+</script>
 </body>
 </html>

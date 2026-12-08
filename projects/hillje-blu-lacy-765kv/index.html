@@ -1196,7 +1196,7 @@ details.cty-detail>p,details.cty-detail>ul,details.faq-item>p,details.faq-item>u
       });
       if(res.ok){
         var src = (document.getElementById('projectSource')||{}).value || '';
-        if(window.gtag) gtag('event','generate_lead',{project: src});
+        if(window.gtag) gtag('event','lead_form_detail',{project: src});
         // Send them to the thank-you page. That page load is what fires the
         // Google Ads conversion - an inline panel gives Ads nothing to count.
         try{
