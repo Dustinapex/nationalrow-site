@@ -16,7 +16,7 @@
 (function () {
   'use strict';
 
-  window.NR_LEAD_ENDPOINT = 'https://formsubmit.co/ajax/info@nationalrow.com';
+  window.NR_LEAD_ENDPOINT = '/api/lead';
 
   var LOADED_AT = Date.now();
   var MIN_MS = 3000;
